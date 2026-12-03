@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beyond the Rumour Mill — Verification &amp; Media Literacy Prototype</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Ticker -->
+  <div class="ticker-bar" role="region" aria-label="Verification status ticker">
+    <span class="ticker-badge">LIVE LAB</span>
+    <p class="ticker-text">
+      Beyond the Rumour Mill Prototype &bull; Always trace claims to primary sources before sharing &bull; Use the Claim Checker below to test viral posts
+    </p>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">BTRM</span>
+        <span class="brand-title">Beyond the Rumour Mill</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#feed">Rumour Feed</a>
+        <a href="#checker">Claim Checker</a>
+        <a href="#simulator">Spread Lab</a>
+        <a href="#submit">Report Claim</a>
+      </nav>
+
+      <button id="themeToggle" class="btn btn-ghost" type="button" aria-label="Toggle dark mode">
+        Dark Mode
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Fact-Checking &amp; Digital Literacy Prototype</p>
+          <h1>Separating Signal from the Rumour Mill.</h1>
+          <p class="lead">
+            Viral rumours travel fast because they trigger urgency and emotion. Explore verified case dossiers, test suspicious headlines with our Claim Checker, and see how a simple fact mutates across shares.
+          </p>
+          <div class="hero-actions">
+            <a href="#checker" class="btn btn-primary">Analyze a Claim</a>
+            <a href="#feed" class="btn btn-secondary">Browse Case Dossiers</a>
+          </div>
+        </div>
+
+        <aside class="hero-stats card" aria-label="Project overview metrics">
+          <h2>Verification Snapshot</h2>
+          <div class="stat-grid">
+            <div class="stat-item">
+              <span class="stat-num" id="totalClaimsCount">6</span>
+              <span class="stat-label">Tracked Claims</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">4</span>
+              <span class="stat-label">SIFT Check Steps</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">72%</span>
+              <span class="stat-label">Missing Context Cases</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">0s</span>
+              <span class="stat-label">Delay to Pause &amp; Check</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Rumour Feed & Filters -->
+    <section id="feed" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Case Archive</p>
+            <h2>Active Rumour Dossiers</h2>
+          </div>
+          <div class="search-wrap">
+            <label for="searchInput" class="sr-only">Search rumours</label>
+            <input id="searchInput" type="search" placeholder="Search claims, platforms, or keywords..." />
+          </div>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter by verdict">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="false" type="button">False</button>
+          <button class="filter-btn" data-filter="misleading" type="button">Misleading</button>
+          <button class="filter-btn" data-filter="unverified" type="button">Unverified</button>
+          <button class="filter-btn" data-filter="verified" type="button">Verified</button>
+        </div>
+
+        <div id="claimsGrid" class="claims-grid"></div>
+        <p id="emptyState" class="empty-state hidden">No claims match your current search or filter.</p>
+      </div>
+    </section>
+
+    <!-- Claim Checker -->
+    <section id="checker" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Interactive Tool</p>
+            <h2>Rumour Red-Flag &amp; SIFT Analyzer</h2>
+          </div>
+        </div>
+
+        <div class="checker-grid">
+          <div class="card">
+            <label for="claimInput" class="field-label">Paste a viral message, headline, or rumour:</label>
+            <textarea
+              id="claimInput"
+              rows="4"
+              placeholder="e.g. URGENT!! Forward this to 10 groups before it gets deleted! All classes cancelled tomorrow due to secret notice..."
+            ></textarea>
+
+            <div class="sample-prompts">
+              <span>Try sample:</span>
+              <button class="chip-btn" type="button" data-sample="URGENT!! Share before deleted! Confirmed by a friend's uncle: tap water will be shut off across the city for 72 hours starting tonight!!">
+                Panic Forward
+              </button>
+              <button class="chip-btn" type="button" data-sample="According to the official municipal transit bulletin #204 published today, Route 12 buses will detour via Oak Street from May 4 to May 8.">
+                Official Notice
+              </button>
+            </div>
+
+            <div class="checklist-box">
+              <h3>Verification Checklist (SIFT Method)</h3>
+              <label class="check-item"><input type="checkbox" class="sift-check" /> <strong>Stop:</strong> Did I pause before reacting or forwarding?</label>
+              <label class="check-item"><input type="checkbox" class="sift-check" /> <strong>Investigate Source:</strong> Is there an identifiable, accountable publisher?</label>
+              <label class="check-item"><input type="checkbox" class="sift-check" /> <strong>Find Better Coverage:</strong> Do independent outlets confirm it?</label>
+              <label class="check-item"><input type="checkbox" class="sift-check" /> <strong>Trace Context:</strong> Is the date, location, and original media intact?</label>
+            </div>
+
+            <button id="analyzeBtn" class="btn btn-primary" type="button">Run Claim Analysis</button>
+          </div>
+
+          <div class="card analysis-panel" id="analysisResult" aria-live="polite">
+            <p class="eyebrow">Diagnostic Output</p>
+            <h3 id="analysisTitle">Ready to inspect a claim</h3>
+            <div class="meter-track" aria-hidden="true">
+              <div id="confidenceMeter" class="meter-fill" style="width: 0%"></div>
+            </div>
+            <p id="analysisSummary" class="muted">
+              Enter text on the left and check any verification steps you have completed to receive a risk breakdown.
+            </p>
+            <ul id="redFlagsList" class="flags-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spread & Mutation Simulator -->
+    <section id="simulator" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Visual Walkthrough</p>
+            <h2>How a Rumour Mutates Across 4 Shares</h2>
+          </div>
+        </div>
+
+        <div class="card simulator-card">
+          <div class="hop-steps" role="tablist" aria-label="Rumour mutation stages">
+            <button class="hop-btn active" data-hop="0" type="button">Hop 1: Original Fact</button>
+            <button class="hop-btn" data-hop="1" type="button">Hop 2: Casual Summary</button>
+            <button class="hop-btn" data-hop="2" type="button">Hop 3: Screenshot Crop</button>
+            <button class="hop-btn" data-hop="3" type="button">Hop 4: Viral Panic</button>
+          </div>
+
+          <div class="hop-display">
+            <span id="hopTag" class="verdict-badge verdict-verified">Accurate Context</span>
+            <blockquote id="hopQuote" class="hop-quote"></blockquote>
+            <p id="hopNote" class="hop-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Submit a Rumour -->
+    <section id="submit" class="section section-alt">
+      <div class="container narrow">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Crowdsourced Tip Line</p>
+            <h2>Submit a Rumour for Verification</h2>
+          </div>
+        </div>
+
+        <form id="submitForm" class="card submit-form">
+          <div class="form-row">
+            <label for="newClaimTitle" class="field-label">Claim Headline / Summary</label>
+            <input id="newClaimTitle" type="text" required placeholder="What is the claim being shared?" />
+          </div>
+
+          <div class="form-split">
+            <div class="form-row">
+              <label for="newClaimPlatform" class="field-label">Where did you see it?</label>
+              <select id="newClaimPlatform">
+                <option value="Messaging App">Messaging App (WhatsApp / Telegram)</option>
+                <option value="Social Media">Social Media Feed</option>
+                <option value="Word of Mouth">Word of Mouth</option>
+                <option value="Screenshot / Meme">Cropped Screenshot / Meme</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="newClaimSource" class="field-label">Source or Context (Optional)</label>
+              <input id="newClaimSource" type="text" placeholder="Link, account name, or group" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="newClaimDetails" class="field-label">Why does it seem suspicious or important?</label>
+            <textarea id="newClaimDetails" rows="3" required placeholder="Describe what needs checking..."></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Add to Verification Queue</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Evidence Modal -->
+  <div id="evidenceModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content card">
+      <button id="closeModalBtn" class="modal-close" type="button" aria-label="Close dossier">&times;</button>
+      <span id="modalVerdict" class="verdict-badge"></span>
+      <h2 id="modalTitle"></h2>
+      <p id="modalMeta" class="muted"></p>
+      <div class="modal-section">
+        <h3>What Actually Happened</h3>
+        <p id="modalSummary"></p>
+      </div>
+      <div class="modal-section">
+        <h3>Verification Trail</h3>
+        <ul id="modalTrail" class="trail-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Beyond the Rumour Mill</strong> &mdash; Student Project Prototype</p>
+      <p class="muted">Pause. Trace. Verify before you amplify.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
